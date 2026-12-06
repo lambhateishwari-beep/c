@@ -570,9 +570,9 @@ async function refreshMenu(){
   } catch(_){}
 }
 (async () => {
-  /* opening the site from any link (even an old one ending in #menu) always starts on the main page */
-  if (/^#(menu|menusearch)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
-  handleAuthHash();
+  /* opening the site from any link or QR code always starts on the main page, even if the link ends in #owner, #menu, etc.
+     (the only exception is the password-reset link from the owner's email) */
+  if (!handleAuthHash() && location.hash) history.replaceState(null, "", location.pathname + location.search);
   try { const r = await fetch("menu.json", {cache:"no-cache"}); applyMenu(await r.json()); } catch(_){}
   if (SB){
     try { const d = await loadRemoteMenu(); if (d){ applyMenu(d); state.live = true; } else state.live = false; } catch(_){ state.live = false; }
