@@ -98,7 +98,7 @@ function renderHome(){
     <div class="eyebrow mono">${ic("spark")}<span>The Golden Sip · Loni Kalbhor</span></div>
     <h1>Made for golden <em>hours.</em></h1>
     <p>A café and restaurant near MIT College, Pune. Made for slow mornings, long lunches, and the kind of nights you wish went on forever.</p>
-    <div class="cta"><a class="btn gold" href="#menu">Explore the menu ${ic("arrow")}</a><a class="link" href="https://wa.me/${waNum()}?text=${encodeURIComponent("Hi The Golden Sip! I'd like to reserve a table.")}" target="_blank" rel="noopener">Book your table ${ic("arrow")}</a></div>
+    <div class="cta"><a class="btn gold" href="#menusearch">Explore the menu ${ic("arrow")}</a><a class="link" href="https://wa.me/${waNum()}?text=${encodeURIComponent("Hi The Golden Sip! I'd like to reserve a table.")}" target="_blank" rel="noopener">Book your table ${ic("arrow")}</a></div>
     <div class="live"><i></i>Serving comfort, coffee &amp; conversation, 10 AM to 4 AM</div>
     <figure class="figure"><img src="${IMG.a}" alt="Inside The Golden Sip café with ceiling fans, seating and a glowing arch sign"><div class="badge"><div>${ic("star")}Open<br>10 AM –<br>4 AM</div></div></figure>
   </div>
@@ -120,7 +120,7 @@ function renderHome(){
     <div class="fm">
       <div class="mono" id="count"></div>
       <h2 style="margin-top:14px">Everything we <em>serve.</em></h2>
-      <label class="search">${ic("search")}<input id="q" type="search" placeholder="Search the menu" autocomplete="off" aria-label="Search the menu"></label>
+      <label class="search" id="menusearch">${ic("search")}<input id="q" type="search" placeholder="Search the menu" autocomplete="off" aria-label="Search the menu"></label>
       <div class="chips" id="chips"></div><div class="chips" id="diet"></div>
       <div id="menulist"></div>
     </div>
