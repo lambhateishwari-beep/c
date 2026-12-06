@@ -163,7 +163,7 @@ function makeQR(canvas, text, withLogo){
     g.fillStyle = "#f7f1e6"; g.font = `700 ${s*.1}px sans-serif`; g.fillText("THE GOLDEN SIP", size/2, size/2 + s*.26);
   }
 }
-const menuUrl = () => location.href.split("#")[0] + "#menu";
+const menuUrl = () => location.href.split("#")[0];
 function renderInsta(){
   $("#app").innerHTML = header("instagram") + `<main class="wrap" style="max-width:680px;padding-bottom:80px">
   <a class="back" href="#">${ic("back")} Back to the café</a>
@@ -570,6 +570,8 @@ async function refreshMenu(){
   } catch(_){}
 }
 (async () => {
+  /* opening the site from any link (even an old one ending in #menu) always starts on the main page */
+  if (/^#(menu|menusearch)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   handleAuthHash();
   try { const r = await fetch("menu.json", {cache:"no-cache"}); applyMenu(await r.json()); } catch(_){}
   if (SB){
